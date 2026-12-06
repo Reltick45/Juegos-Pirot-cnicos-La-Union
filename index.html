@@ -659,7 +659,7 @@
       color: var(--brand-orange);
     }
 
-    /* MODAL DE VIDEO */
+    /* MODAL MULTIMEDIA (VIDEO / IMAGEN) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -710,12 +710,21 @@
     .modal-body {
       aspect-ratio: 16/9;
       background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .modal-body iframe {
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     /* FOOTER */
@@ -822,7 +831,7 @@
           <div class="video-card">
             <div class="video-thumb">
               <img src="https://img.youtube.com/vi/VculqVRld5c/hqdefault.jpg" alt="Navidad En Palermo">
-              <button type="button" class="play-btn" onclick="openVideoModal('https://youtube.com/shorts/VculqVRld5c', 'Navidad En Palermo')"><i data-lucide="play"></i></button>
+              <button type="button" class="play-btn" onclick="abrirArchivo('https://youtube.com/shorts/VculqVRld5c', 'Navidad En Palermo')"><i data-lucide="play"></i></button>
             </div>
             <h4>Navidad En Palermo</h4>
             <p>Espectáculo pirotécnico en vivo durante las festividades navideñas.</p>
@@ -830,7 +839,7 @@
           <div class="video-card">
             <div class="video-thumb">
               <img src="https://img.youtube.com/vi/BYNRshMwyXA/hqdefault.jpg" alt="Recomendaciones de Seguridad">
-              <button type="button" class="play-btn" onclick="openVideoModal('https://youtube.com/shorts/BYNRshMwyXA', 'Recomendaciones de Seguridad')"><i data-lucide="play"></i></button>
+              <button type="button" class="play-btn" onclick="abrirArchivo('https://youtube.com/shorts/BYNRshMwyXA', 'Recomendaciones de Seguridad')"><i data-lucide="play"></i></button>
             </div>
             <h4>Protocolos de Seguridad</h4>
             <p>Recomendaciones técnicas y manejo responsable de pirotecnia.</p>
@@ -838,7 +847,7 @@
           <div class="video-card">
             <div class="video-thumb">
               <img src="https://img.youtube.com/vi/nsrtqOvep0o/hqdefault.jpg" alt="Pirotecnia Petfriendly">
-              <button type="button" class="play-btn" onclick="openVideoModal('https://youtube.com/shorts/nsrtqOvep0o', 'Pirotecnia Petfriendly')"><i data-lucide="play"></i></button>
+              <button type="button" class="play-btn" onclick="abrirArchivo('https://youtube.com/shorts/nsrtqOvep0o', 'Pirotecnia Petfriendly')"><i data-lucide="play"></i></button>
             </div>
             <h4>Pirotecnia Petfriendly</h4>
             <p>Efectos de luz e intensidad sonora controlada para mascotas.</p>
@@ -846,7 +855,7 @@
           <div class="video-card">
             <div class="video-thumb">
               <img src="https://img.youtube.com/vi/3CNIc3cOWao/hqdefault.jpg" alt="Temporada Navideña">
-              <button type="button" class="play-btn" onclick="openVideoModal('https://youtube.com/shorts/3CNIc3cOWao', 'Temporada Navideña')"><i data-lucide="play"></i></button>
+              <button type="button" class="play-btn" onclick="abrirArchivo('https://youtube.com/shorts/3CNIc3cOWao', 'Temporada Navideña')"><i data-lucide="play"></i></button>
             </div>
             <h4>Temporada Navideña</h4>
             <p>Gran despliegue de color y fuegos aéreos para fin de año.</p>
@@ -949,7 +958,7 @@
         <p style="color: var(--text-muted); margin-bottom: 16px;"><strong>Dirección:</strong> Km 1 Vía Palermo, Neiva, Huila, Colombia.</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
           <a href="https://maps.app.goo.gl/d4ZrEm7VuktXi4Jy7" target="_blank" class="btn-primary"><i data-lucide="map-pin"></i> Ver en Google Maps</a>
-          <button type="button" class="btn-secondary" onclick="openVideoModal('https://youtu.be/ibW0rXoVZDQ', 'Video de Ruta de Llegada')"><i data-lucide="navigation"></i> Ver Video Ruta de Llegada</button>
+          <button type="button" class="btn-secondary" onclick="abrirArchivo('https://youtu.be/ibW0rXoVZDQ', 'Video de Ruta de Llegada')"><i data-lucide="navigation"></i> Ver Video Ruta de Llegada</button>
         </div>
         <img src="images_entrada.jpg" alt="Juegos Pirotécnicos La Unión" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-color);" onerror="this.onerror=null; this.src='911192654_1798403228424447_139589957659216187_n.jpg'; this.onerror=function(){ this.style.display='none'; };">
       </div>
@@ -976,15 +985,16 @@
 
   </main>
 
-  <!-- MODAL DE REPRODUCTOR DE VIDEO YOUTUBE -->
+  <!-- MODAL DE REPRODUCTOR MULTIMEDIA (YOUTUBE / IMAGEN) -->
   <div id="video-modal" class="modal-overlay" hidden>
     <div class="modal-content">
       <div class="modal-header">
-        <h3 id="modal-title">Demostración en Video</h3>
+        <h3 id="modal-title">Demostración</h3>
         <button type="button" class="modal-close" onclick="closeVideoModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <iframe id="modal-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="modal-iframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
+        <img id="modal-img" src="" alt="" style="display:none;">
       </div>
     </div>
   </div>
@@ -1024,7 +1034,7 @@
   },
   {
     "type": "Mini Show",
-    "description": "Secuencias pirotécnicas de formato compacto, ideales para reuniones íntimas, cumpleaños o aniversarios que requieren un detalle vistoso y de corta duración",
+    "description": "Secuencias pirotécnicas de formato compacto, ideales para reuniones íntimas, cumpleaños o anniversarios que requieren un detalle vistoso y de corta duración",
     "pet": "No",
     "video": "https://youtu.be/8eRbG8HxOxQ"
   },
@@ -2310,7 +2320,7 @@
     "noise": "Moderado",
     "pet": "No",
     "observation": "Producto nuevo",
-    "video": "https://youtu.be/OneR-dQLvCk"
+    "video": "https://youtu.be/g5iZfOkA5aw"
   },
   {
     "section": "Juguetería",
@@ -3559,26 +3569,30 @@
             <span>(${items.length} ${items.length === 1 ? 'producto' : 'productos'})</span>
           </div>
           <div class="products-grid">
-            ${items.map(p => `
-              <div class="product-card">
-                <h3>${p.name}</h3>
-                <div class="product-meta">
-                  ${p.shots ? `<strong>Tiros:</strong> ${p.shots}<br>` : ''}
-                  ${p.description ? `<strong>Presentación:</strong> ${p.description}<br>` : ''}
-                  ${p.effects ? `<strong>Efectos:</strong> ${p.effects}<br>` : ''}
-                  ${p.duration ? `<strong>Duración:</strong> ${p.duration}<br>` : ''}
+            ${items.map(p => {
+              const esYoutube = isYoutubeUrl(p.video);
+              const nombreEscapado = p.name.replace(/'/g, "\\'");
+              return `
+                <div class="product-card">
+                  <h3>${p.name}</h3>
+                  <div class="product-meta">
+                    ${p.shots ? `<strong>Tiros:</strong> ${p.shots}<br>` : ''}
+                    ${p.description ? `<strong>Presentación:</strong> ${p.description}<br>` : ''}
+                    ${p.effects ? `<strong>Efectos:</strong> ${p.effects}<br>` : ''}
+                    ${p.duration ? `<strong>Duración:</strong> ${p.duration}<br>` : ''}
+                  </div>
+                  <div class="product-tags">
+                    ${p.noise ? `<span class="badge ${p.noise === 'Sin Ruido' ? 'green' : (p.noise === 'Muy Alto' ? 'red' : 'orange')}">${p.noise}</span>` : ''}
+                    ${p.pet === 'Sí' ? `<span class="badge green">Pet friendly</span>` : ''}
+                    ${p.observation ? `<span class="badge orange">${p.observation}</span>` : ''}
+                  </div>
+                  <div class="product-actions">
+                    ${p.video ? `<button type="button" class="${esYoutube ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="abrirArchivo('${p.video}', '${nombreEscapado}')"><i data-lucide="${esYoutube ? 'play' : 'image'}"></i> ${esYoutube ? 'Ver Video' : 'Ver Imagen'}</button>` : ''}
+                    <a href="https://wa.me/573153985447?text=Hola,%20deseo%20cotizar%20el%20producto%20${encodeURIComponent(p.name)}" target="_blank" class="btn-whatsapp btn-sm"><i data-lucide="message-circle"></i> Cotizar</a>
+                  </div>
                 </div>
-                <div class="product-tags">
-                  ${p.noise ? `<span class="badge ${p.noise === 'Sin Ruido' ? 'green' : (p.noise === 'Muy Alto' ? 'red' : 'orange')}">${p.noise}</span>` : ''}
-                  ${p.pet === 'Sí' ? `<span class="badge green">Pet friendly</span>` : ''}
-                  ${p.observation ? `<span class="badge orange">${p.observation}</span>` : ''}
-                </div>
-                <div class="product-actions">
-                  ${p.video ? `<button type="button" class="btn-primary btn-sm" onclick="openVideoModal('${p.video}', '${p.name}')"><i data-lucide="play"></i> Ver Video</button>` : ''}
-                  <a href="https://wa.me/573153985447?text=Hola,%20deseo%20cotizar%20el%20producto%20${encodeURIComponent(p.name)}" target="_blank" class="btn-whatsapp btn-sm"><i data-lucide="message-circle"></i> Cotizar</a>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
         container.appendChild(sec);
@@ -3636,17 +3650,51 @@
       return match ? match[1] : null;
     }
 
-    // MODAL INTERACTIVO DE VIDEO
+    function isYoutubeUrl(url) {
+      return !!extractYoutubeId(url);
+    }
+
+    // GESTIÓN Y VISUALIZACIÓN MULTIMEDIA EN MODAL
+    function abrirArchivo(url, title) {
+      if (!url) return;
+      
+      const modalTitle = document.getElementById('modal-title');
+      const iframe = document.getElementById('modal-iframe');
+      const img = document.getElementById('modal-img');
+      const modal = document.getElementById('video-modal');
+
+      modalTitle.textContent = title;
+      
+      const ytId = extractYoutubeId(url);
+      if (ytId) {
+        iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+        iframe.style.display = 'block';
+        img.style.display = 'none';
+        img.src = '';
+      } else {
+        let imageSrc = url;
+        if (!imageSrc.match(/\.(jpg|jpeg|png|gif|webp)$/i) && imageSrc.startsWith('images_')) {
+          imageSrc += '.jpg';
+        }
+        iframe.src = '';
+        iframe.style.display = 'none';
+        img.src = imageSrc;
+        img.alt = title;
+        img.style.display = 'block';
+      }
+
+      modal.hidden = false;
+    }
+
     function openVideoModal(url, title) {
-      const id = extractYoutubeId(url);
-      if (!id) return;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-iframe').src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      document.getElementById('video-modal').hidden = false;
+      abrirArchivo(url, title);
     }
 
     function closeVideoModal() {
-      document.getElementById('modal-iframe').src = '';
+      const iframe = document.getElementById('modal-iframe');
+      const img = document.getElementById('modal-img');
+      if (iframe) iframe.src = '';
+      if (img) img.src = '';
       document.getElementById('video-modal').hidden = true;
     }
 
