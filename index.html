@@ -93,26 +93,40 @@
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
       color: var(--text-main);
     }
 
     .brand-logo img {
-      height: 52px;
+      height: 56px;
       width: auto;
       object-fit: contain;
     }
 
-    .brand-fallback {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--brand-white);
-      letter-spacing: -0.02em;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
     }
 
-    .brand-fallback span {
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brand-white);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
       color: var(--brand-orange);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     nav {
@@ -266,6 +280,28 @@
       flex-wrap: wrap;
     }
 
+    /* BANNER DE CATÁLOGO DINÁMICO */
+    .catalog-hero {
+      position: relative;
+      isolation: isolate;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 40px 30px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+      transition: background-image 0.4s ease-in-out;
+    }
+
+    .catalog-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(2, 26, 54, 0.95) 0%, rgba(3, 42, 85, 0.82) 60%, rgba(2, 26, 54, 0.7) 100%);
+    }
+
     /* SECCIONES Y TARJETAS */
     .section-title-wrap {
       margin-bottom: 24px;
@@ -400,7 +436,8 @@
 
     /* FILTROS DE CATÁLOGO */
     .filter-panel {
-      background: var(--bg-surface);
+      background: rgba(6, 36, 71, 0.9);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-color);
       border-radius: 20px;
       padding: 24px;
@@ -752,7 +789,7 @@
     }
 
     .footer-brand img {
-      height: 40px;
+      height: 44px;
       width: auto;
     }
   </style>
@@ -763,8 +800,11 @@
   <header>
     <div class="shell topbar">
       <a href="#" class="brand-logo" onclick="setNav('Inicio'); return false;">
-        <img src="images_logoprincipal.png" alt="Juegos Pirotécnicos La Unión" onerror="this.onerror=null; this.src='logo largo la union-04 (1).png'; this.onerror=function(){ this.style.display='none'; document.getElementById('brand-txt-fallback').style.display='block'; };">
-        <div id="brand-txt-fallback" class="brand-fallback" style="display:none;">La Unión <span>Pirotécnicos</span></div>
+        <img src="images_logotipo.png" alt="Juegos Pirotécnicos La Unión" onerror="this.onerror=null; this.src='images_logoprincipal.png'; this.onerror=function(){ this.style.display='none'; document.getElementById('brand-txt-fallback').style.display='block'; };">
+        <div class="brand-text">
+          <div class="brand-title">Juegos Pirotécnicos <span>La Unión</span></div>
+          <div class="brand-subtitle">Luces de Alegría</div>
+        </div>
       </a>
       <nav aria-label="Navegación principal">
         <button type="button" data-nav="Inicio" class="active">Inicio</button>
@@ -803,7 +843,7 @@
         </div>
         <div class="feature-grid">
           <article class="feature-card">
-            <img src="images_catalogo.jpg" alt="Tortas Pirotécnicas" onerror="this.onerror=null; this.src='69289638_754835714955716_5957889813087518720_n.jpg'; this.onerror=function(){ this.src='https://images.pexels.com/photos/38128369/pexels-photo-38128369.jpeg'; };">
+            <img src="images_cracker.jpg" alt="Tortas Pirotécnicas" onerror="this.onerror=null; this.src='images_catalogo.jpg';">
             <div>
               <h3>Tortas Pirotécnicas</h3>
               <p>Verticales, abanico y forma mixta. Desde 10 hasta 200 tiros con efectos de Kamuro, Cracker y Peonías.</p>
@@ -811,7 +851,7 @@
             </div>
           </article>
           <article class="feature-card">
-            <img src="images_cracker.jpg" alt="Juguetería Pirotécnica" onerror="this.onerror=null; this.src='69340292_754835714955716_5366452432513531904_n.jpg'; this.onerror=function(){ this.src='https://images.pexels.com/photos/1772115/pexels-photo-1772115.jpeg'; };">
+            <img src="images_catalogo.jpg" alt="Juguetería Pirotécnica" onerror="this.onerror=null; this.src='images_cracker.jpg';">
             <div>
               <h3>Juguetería y Luminosos</h3>
               <p>Chispitas, fuentes, volcanes, humos de colores y productos indoor 100% seguros.</p>
@@ -866,9 +906,12 @@
 
     <!-- SECCIÓN: CATÁLOGO (TORTAS / JUGUETERÍA) -->
     <div id="sec-catalogo" hidden>
-      <div class="section-title-wrap">
-        <span class="section-eyebrow" id="cat-eyebrow">Inventario oficial</span>
-        <h1 class="section-title" id="cat-main-title">Catálogo de Productos</h1>
+      <!-- BANNER DE ENCABEZADO DE SECCIÓN CON FONDO DINÁMICO -->
+      <div id="catalog-hero" class="catalog-hero">
+        <div class="section-title-wrap" style="margin-bottom: 0;">
+          <span class="section-eyebrow" id="cat-eyebrow">Inventario oficial</span>
+          <h1 class="section-title" id="cat-main-title">Catálogo de Productos</h1>
+        </div>
       </div>
 
       <!-- PANEL DE FILTROS -->
@@ -1003,7 +1046,7 @@
   <footer>
     <div class="shell footer-content">
       <div class="footer-brand">
-        <img src="images_logotipo.png" alt="La Unión" onerror="this.onerror=null; this.src='file_00000000ffe8821295d3cfecfabe8657.png'; this.onerror=function(){ this.style.display='none'; };">
+        <img src="images_logotipo.png" alt="Juegos Pirotécnicos La Unión" onerror="this.onerror=null; this.src='images_logoprincipal.png'; this.onerror=function(){ this.style.display='none'; };">
         <div>
           <strong style="color: var(--brand-white); display: block;">Juegos Pirotécnicos La Unión</strong>
           <span>Luces de Alegría · Neiva, Huila, Colombia</span>
@@ -1086,7 +1129,7 @@
       }
     ];
 
-    /* PRODUCTOS DEL CATÁLOGO CORREGIDOS */
+    /* PRODUCTOS DEL CATÁLOGO (170 REGISTROS VERIFICADOS) */
     const rawProducts = [
       {
         "section": "Tortas",
@@ -3495,10 +3538,22 @@
       btn.addEventListener('click', () => setNav(btn.dataset.nav));
     });
 
-    // RENDERIZADO DEL CATÁLOGO
+    // RENDERIZADO DEL CATÁLOGO Y CONFIGURACIÓN DE FONDOS DE SECCIÓN
     function renderCatalogPage(sectionName) {
-      document.getElementById('cat-eyebrow').textContent = sectionName === 'Tortas' ? 'Línea de Tortas Pirotécnicas' : 'Línea de Juguetería y Fuegos Fríos';
-      document.getElementById('cat-main-title').textContent = sectionName;
+      const catalogHero = document.getElementById('catalog-hero');
+      const eyebrow = document.getElementById('cat-eyebrow');
+      const mainTitle = document.getElementById('cat-main-title');
+
+      if (sectionName === 'Tortas') {
+        eyebrow.textContent = 'Línea de Tortas Pirotécnicas';
+        mainTitle.textContent = 'Catálogo de Tortas Pirotécnicas';
+        catalogHero.style.backgroundImage = "url('images_cracker.jpg')";
+      } else if (sectionName === 'Juguetería') {
+        eyebrow.textContent = 'Línea de Juguetería y Fuegos Fríos';
+        mainTitle.textContent = 'Catálogo de Juguetería Pirotécnica';
+        catalogHero.style.backgroundImage = "url('images_catalogo.jpg')";
+      }
+
       document.getElementById('filter-shots-box').style.display = sectionName === 'Tortas' ? 'block' : 'none';
 
       const categories = [...new Set(rawProducts.filter(p => p.section === sectionName).map(p => p.category))].sort();
@@ -3642,7 +3697,7 @@
       return `<div style="display:grid;place-items:center;height:100%;color:var(--text-muted);"><i data-lucide="video"></i> Video de muestra</div>`;
     }
 
-    /* EXTRACCIÓN DE ID MEJORADA */
+    /* EXTRACCIÓN DE ID DE YOUTUBE */
     function extractYoutubeId(url) {
       if (!url) return null;
       let match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?.*v=|shorts\/))([\w-]{11})/);
