@@ -7,7 +7,7 @@
   <meta name="description" content="32 años iluminando los cielos huilenses. Catálogo oficial de tortas pirotécnicas, juguetería, fuegos fríos y espectáculos para bodas, fiestas patronales y eventos en Neiva, Huila.">
   <meta name="theme-color" content="#032A55">
   <meta property="og:title" content="Juegos Pirotécnicos La Unión — Luces de Alegría">
-  <meta property="og:description" content="Catálogo actualizado con 173 referencias entre tortas aéreas, juguetería y efectos para eventos. Opciones Pet friendly en Neiva, Huila.">
+  <meta property="og:description" content="Catálogo actualizado con 173 referencias entre tortas aéreas, juguetería y efectos para eventos. Opciones Pet friendly, populares y cuenta regresiva de fin de año en Neiva, Huila.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23032A55'/%3E%3Cpath d='M32 8l3.5 16.5L52 20l-12 12 12 12-16.5-4.5L32 56l-3.5-16.5L12 44l12-12-12-12 16.5 4.5z' fill='%23f5a623'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23BF0811'/%3E%3C/svg%3E">
 
@@ -1579,6 +1579,404 @@
       }
     }
 
+
+    /* CUENTA REGRESIVA DE FIN DE AÑO (inspirada en cielo estrellado y destellos nocturnos) */
+    @keyframes lnStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes lnShoot {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-22deg); }
+      3% { opacity: 1; }
+      14%, 100% { opacity: 0; transform: translate(-380px, 150px) rotate(-22deg); }
+    }
+
+    @keyframes lnSky {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    @keyframes lnShine {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      32%, 100% { transform: translateX(340%) skewX(-18deg); }
+    }
+
+    @keyframes cdTick {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06); color: #fff; }
+      100% { transform: scale(1); }
+    }
+
+    .countdown-banner {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(245, 166, 35, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(191, 8, 17, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(205, 102, 50, 0.16) 0%, transparent 50%),
+        linear-gradient(135deg, #021226 0%, #042144 52%, #071933 100%);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      border-radius: 24px;
+      padding: 30px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .countdown-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent 0%, rgba(245, 166, 35, 0.09) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+      animation: lnShine 9s ease-in-out infinite;
+    }
+
+    .cd-sky {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .cd-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      animation: lnSky 4.8s ease-in-out infinite alternate;
+    }
+
+    .cd-glow.g1 {
+      width: 180px;
+      height: 180px;
+      top: -55px;
+      left: 8%;
+      background: rgba(245, 166, 35, 0.22);
+    }
+
+    .cd-glow.g2 {
+      width: 210px;
+      height: 210px;
+      bottom: -80px;
+      right: 10%;
+      background: rgba(191, 8, 17, 0.2);
+      animation-delay: 1.8s;
+    }
+
+    .cd-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 8px rgba(245, 166, 35, 0.85);
+      animation: lnStar 2.6s ease-in-out infinite;
+    }
+
+    .cd-shoot {
+      position: absolute;
+      top: 16%;
+      right: -20px;
+      width: 96px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(245, 166, 35, 0.95));
+      border-radius: 999px;
+      opacity: 0;
+      animation: lnShoot 7.5s ease-in infinite;
+    }
+
+    .cd-shoot.s2 {
+      top: 44%;
+      right: 18%;
+      width: 72px;
+      animation-delay: 3.4s;
+      animation-duration: 9s;
+    }
+
+    .countdown-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cd-copy .cd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      color: var(--text-gold);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .cd-copy .cd-pill i {
+      width: 13px;
+      height: 13px;
+    }
+
+    .cd-copy h2 {
+      font-size: clamp(23px, 3.2vw, 33px);
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--brand-white);
+      margin-bottom: 8px;
+    }
+
+    .cd-copy h2 .cd-script {
+      font-family: 'Allura', cursive;
+      font-weight: 400;
+      font-size: clamp(32px, 4.2vw, 44px);
+      color: var(--text-gold);
+      margin-right: 4px;
+      vertical-align: -3px;
+    }
+
+    .cd-copy h2 .cd-year {
+      color: var(--text-gold);
+      text-shadow: 0 0 22px rgba(245, 166, 35, 0.45);
+    }
+
+    .cd-copy p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      max-width: 520px;
+    }
+
+    .cd-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cd-timer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .cd-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .cd-box {
+      background: rgba(2, 22, 45, 0.82);
+      border: 1px solid rgba(245, 166, 35, 0.36);
+      border-top: 3px solid var(--text-gold);
+      border-radius: 16px;
+      padding: 15px 8px 13px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .cd-box.is-sec {
+      border-top-color: var(--brand-orange);
+    }
+
+    .cd-num {
+      display: block;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text-gold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .cd-box.is-sec .cd-num.tick {
+      animation: cdTick 0.36s ease;
+    }
+
+    .cd-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .cd-meta {
+      text-align: center;
+      font-size: 11.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .cd-meta strong {
+      color: #fde68a;
+    }
+
+    .cd-celebrate {
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.55);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .cd-celebrate .cd-cel-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--text-gold);
+      margin-bottom: 4px;
+    }
+
+    .cd-celebrate p {
+      font-size: 13.5px;
+      color: var(--brand-white);
+      margin: 0;
+    }
+
+    /* MINI CINTA DE CUENTA REGRESIVA EN SUB-PÁGINAS */
+    .cd-mini-bar {
+      background: linear-gradient(90deg, rgba(2, 18, 38, 0.96), rgba(5, 34, 66, 0.96), rgba(2, 18, 38, 0.96));
+      border: 1px solid rgba(245, 166, 35, 0.38);
+      border-radius: 14px;
+      padding: 9px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .cd-mini-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .cd-mini-left i {
+      width: 15px;
+      height: 15px;
+      color: var(--text-gold);
+      flex-shrink: 0;
+    }
+
+    .cd-mini-time {
+      color: var(--text-gold);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .cd-mini-btn {
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      color: var(--text-gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cd-mini-btn:hover {
+      background: var(--text-gold);
+      color: #02162d;
+    }
+
+    /* ESTADOS POPULAR Y PARCIAL */
+    .product-card.is-popular {
+      border-color: rgba(245, 166, 35, 0.48);
+    }
+
+    .media-ribbon.popular {
+      background: rgba(180, 83, 9, 0.94);
+      color: #fef3c7;
+      border: 1px solid rgba(245, 166, 35, 0.85);
+    }
+
+    .media-ribbon.partial {
+      background: rgba(3, 42, 85, 0.92);
+      color: #fde68a;
+      border: 1px solid rgba(245, 166, 35, 0.72);
+    }
+
+    .media-ribbon-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(180, 83, 9, 0.94);
+      color: #fef3c7;
+      border: 1px solid rgba(245, 166, 35, 0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .badge.popular {
+      border-color: rgba(245, 166, 35, 0.82);
+      color: #fde68a;
+      background: rgba(180, 83, 9, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .countdown-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cd-copy {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .countdown-banner {
+        padding: 22px 18px;
+      }
+      .cd-boxes {
+        gap: 8px;
+      }
+      .cd-box {
+        padding: 12px 6px 10px;
+        border-radius: 13px;
+      }
+      .cd-num {
+        font-size: 24px;
+      }
+      .cd-unit {
+        font-size: 10px;
+      }
+      .cd-mini-bar {
+        font-size: 12px;
+        padding: 9px 12px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1613,6 +2011,16 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main class="shell">
 
+    <!-- CINTA COMPACTA DE CUENTA REGRESIVA (VISIBLE EN SUB-PÁGINAS) -->
+    <div id="cd-mini-bar" class="cd-mini-bar" aria-live="polite" hidden>
+      <div class="cd-mini-left">
+        <i data-lucide="sparkles"></i>
+        <span id="cd-mini-label">Cuenta regresiva para el <strong style="color:var(--brand-white);" id="cd-mini-year">2027</strong>:</span>
+        <span id="cd-mini-time" class="cd-mini-time">--d : --h : --m : --s</span>
+      </div>
+      <button type="button" class="cd-mini-btn" onclick="openSectionWithChip('Juguetería', 'popular', 'mini_bar')"><i data-lucide="flame" style="width:12px;height:12px;"></i> Ver 17 Populares</button>
+    </div>
+
     <!-- SECCIÓN: INICIO -->
     <div id="sec-inicio" class="view-section">
       <section class="hero">
@@ -1626,6 +2034,63 @@
             <button type="button" class="btn-primary" onclick="setNav('Tortas')"><i data-lucide="sparkles"></i> Explorar Tortas</button>
             <button type="button" class="btn-secondary" onclick="setNav('Juguetería')"><i data-lucide="package"></i> Ver Juguetería</button>
             <button type="button" class="btn-ghost" onclick="setNav('Eventos')"><i data-lucide="calendar"></i> Ver Eventos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUENTA REGRESIVA DE FIN DE AÑO -->
+      <section id="countdown-banner" class="countdown-banner" aria-label="Cuenta regresiva de Fin de Año">
+        <div class="cd-sky" aria-hidden="true">
+          <span class="cd-glow g1"></span>
+          <span class="cd-glow g2"></span>
+          <span class="cd-star" style="top:14%;left:12%;width:3px;height:3px;animation-delay:0.2s"></span>
+          <span class="cd-star" style="top:28%;left:32%;width:2px;height:2px;animation-delay:1.1s"></span>
+          <span class="cd-star" style="top:18%;left:54%;width:3px;height:3px;animation-delay:0.7s"></span>
+          <span class="cd-star" style="top:68%;left:22%;width:2px;height:2px;animation-delay:1.9s"></span>
+          <span class="cd-star" style="top:76%;left:46%;width:3px;height:3px;animation-delay:0.4s"></span>
+          <span class="cd-star" style="top:22%;left:74%;width:2.5px;height:2.5px;animation-delay:1.4s"></span>
+          <span class="cd-star" style="top:62%;left:88%;width:3px;height:3px;animation-delay:2.1s"></span>
+          <span class="cd-star" style="top:42%;left:93%;width:2px;height:2px;animation-delay:0.9s"></span>
+          <span class="cd-shoot"></span>
+          <span class="cd-shoot s2"></span>
+        </div>
+
+        <div class="countdown-grid">
+          <div class="cd-copy">
+            <div class="cd-pill"><i data-lucide="clock"></i> Cuenta regresiva · Hora Colombia</div>
+            <h2 id="cd-heading"><span class="cd-script">Recibimos el</span> <span id="cd-year" class="cd-year">2027</span></h2>
+            <p id="cd-subcopy">El cielo del Huila se ilumina. Asegura tus tortas, juguetería y referencias más populares para despedir el año con seguridad y color.</p>
+            <div class="cd-actions">
+              <button type="button" class="btn-primary btn-sm" onclick="setNav('Tortas'); trackEvent('countdown_cta', {target: 'Tortas'});"><i data-lucide="sparkles"></i> Ver Tortas</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="openSectionWithChip('Juguetería', 'popular', 'countdown_banner')"><i data-lucide="flame"></i> Ver Populares</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="setNav('Contactos'); trackEvent('countdown_cta', {target: 'Contactos'});"><i data-lucide="map-pin"></i> Ubicación y Contactos</button>
+            </div>
+          </div>
+
+          <div class="cd-timer-wrap">
+            <div id="cd-boxes" class="cd-boxes" role="timer" aria-live="off">
+              <div class="cd-box">
+                <span class="cd-num" id="cd-days">00</span>
+                <span class="cd-unit">Días</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-hours">00</span>
+                <span class="cd-unit">Horas</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-minutes">00</span>
+                <span class="cd-unit">Min</span>
+              </div>
+              <div class="cd-box is-sec">
+                <span class="cd-num" id="cd-seconds">00</span>
+                <span class="cd-unit">Seg</span>
+              </div>
+            </div>
+            <div id="cd-celebrate" class="cd-celebrate" hidden>
+              <div class="cd-cel-title" id="cd-cel-title">¡Feliz Año Nuevo 2027!</div>
+              <p>Gracias por celebrar y confiar en Juegos Pirotécnicos La Unión.</p>
+            </div>
+            <div id="cd-meta" class="cd-meta">1 de enero de <strong id="cd-meta-year">2027</strong> · 00:00 (Neiva, Huila · UTC-5)</div>
           </div>
         </div>
       </section>
@@ -1783,10 +2248,11 @@
             <select id="filter-status">
               <option value="">Todos</option>
               <option value="disponible">Solo disponibles</option>
+              <option value="popular">Populares</option>
               <option value="nuevo">Producto Nuevo</option>
               <option value="presentacion">Nueva presentación</option>
               <option value="pocas">Pocas Unidades</option>
-              <option value="agotado">Producto Agotado</option>
+              <option value="agotado">Agotado (incl. parcial)</option>
             </select>
           </div>
         </div>
@@ -1794,6 +2260,7 @@
         <div class="quick-chips" role="group" aria-label="Filtros rápidos">
           <button type="button" class="chip-btn active" data-chip="all"><i data-lucide="grid-2x2"></i> Todos</button>
           <button type="button" class="chip-btn" data-chip="disponible"><i data-lucide="check-circle-2"></i> Disponibles</button>
+          <button type="button" class="chip-btn" data-chip="popular" id="chip-popular"><i data-lucide="flame"></i> Populares</button>
           <button type="button" class="chip-btn" data-chip="nuevo"><i data-lucide="sparkles"></i> Nuevos</button>
           <button type="button" class="chip-btn" data-chip="pet"><i data-lucide="paw-print"></i> Pet friendly</button>
           <button type="button" class="chip-btn" data-chip="suave"><i data-lucide="volume-1"></i> Sin ruido / Bajo</button>
@@ -2028,7 +2495,7 @@
       }
     }
 
-    /* DATOS DE EVENTOS (11 MONTAJES VERIFICADOS DESDE EXCEL) */
+   
     const eventsData = [
   {"type": "Bodas", "description": "Montajes visuales pensados para enmarcar los momentos clave de la recepción, como el ingreso de los novios, el primer baile y la copa de brindis. Predominan los efectos de fuego frío de baja emisión de humo y las cascadas de luz, los cuales garantizan elegancia y seguridad tanto en espacios cerrados como al aire libre.", "pet": "Por confirmar", "video": "https://youtu.be/Yqicwl8QlaE"},
   {"type": "Show Pet friendly", "description": "Espectáculos visuales centrados en el color y efectos de luz sin detonaciones sonoras de alto impacto. Están formulados específicamente para cuidar la sensibilidad auditiva de las mascotas y mantener la tranquilidad del entorno durante la celebración.", "pet": "Sí", "video": "https://youtu.be/wko76ZkxBPM"},
@@ -2043,7 +2510,6 @@
   {"type": "Así Trabajamos", "description": "Un castillo pirotécnico lleva bastante trabajo antes de la primera luz. En este video mostramos el proceso completo desde que llegamos al sitio, descargar el material, armar y asegurar la estructura, instalar las ruedas y dejar todo el cableado listo para el show.", "pet": "No", "video": "https://youtube.com/shorts/cDBZz8axpdQ?feature=share"}
 ];
 
-    /* PRODUCTOS DEL CATÁLOGO (173 REGISTROS VERIFICADOS: 108 Tortas, 54 Juguetería, 11 Eventos) */
     const rawProducts = [
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros Especial", "shots": "19", "name": "Crisantema", "description": "", "effects": "Kamuro Cracker con intermitentes de colores", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/_X2KH0E7MSc"},
   {"section": "Juguetería", "category": "Chispitas y bengalas", "subcategory": "", "shots": "", "name": "Super Bengala 70 CM", "description": "6 unidades por caja", "effects": "", "duration": "3 Min Aprox", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtu.be/-e7q6aIH8is"},
@@ -2052,16 +2518,16 @@
   {"section": "Tortas", "category": "Vertical", "subcategory": "36 Tiros", "shots": "36", "name": "Hawái", "description": "", "effects": "Surtido de perlas, intermitentes y potente Cracker con troncos de colores", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/0mgA82haXhU"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros Grande", "shots": "100", "name": "Chipre", "description": "", "effects": "Peonía azul con intermitente rojo, peonía verde con intermitente dorado, Kamuro con intermitente blanco y arrebato Chrys Cracker", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/0qRHIg4gyHM"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros Grande", "shots": "100", "name": "Tipo Plaza", "description": "", "effects": "Kamuro con intermitente rojo y peonía azul y tronco de Kamuro", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/0ryHE0KdhoA"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "", "shots": "", "name": "Vela Cracker", "description": "Presentaciones: 10, 15, 20 y 25 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "", "video": "https://youtu.be/0YPN2SJEHi4"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "", "shots": "", "name": "Vela Cracker", "description": "10, 15, 20, 25 y 30 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Agotado: 25 tiros Nuevo: 30 Tiros", "video": "https://youtu.be/0YPN2SJEHi4"},
   {"section": "Tortas", "category": "Forma Mixta", "subcategory": "200 Tiros", "shots": "200", "name": "La Creciente", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/12jXzQG6gSM"},
   {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Camaleón", "description": "Unidad", "effects": "", "duration": "90 Segundos", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/17JioyOzR5E"},
-  {"section": "Tortas", "category": "Abanico", "subcategory": "100 Tiros", "shots": "100", "name": "Anaconda", "description": "Su movimiento recuerda el avance de una anaconda dominante, continuo y envolvente, apropiándose completamente del espacio visual.", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/19HQfHQdLQM"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "6", "name": "Volador (6 Truenos)", "description": "Unidad / 6 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/1kBOxmBeOaQ"},
+  {"section": "Tortas", "category": "Abanico", "subcategory": "100 Tiros", "shots": "100", "name": "Anaconda", "description": "Su movimiento recuerda el avance de una anaconda dominante, continuo y envolvente, apropiándose completamente del espacio visual.", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtu.be/19HQfHQdLQM"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "6", "name": "Volador (6 Truenos)", "description": "Unidad / 6 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/1kBOxmBeOaQ"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "25 Tiros", "shots": "25", "name": "Mini Llorona", "description": "Silvador", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/1nqoD7U04PI"},
   {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Pavo Real", "description": "Unidad", "effects": "", "duration": "45 Segundos", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/1p5hiutrT7s"},
-  {"section": "Tortas", "category": "Forma Mixta", "subcategory": "200 Tiros", "shots": "200", "name": "Colombia Power", "description": "Una torta de alto impacto diseñada para rendir homenaje al espíritu, la fuerza y la alegría del país. Sus disparos construyen una secuencia potente, ordenada y vibrante, con una mezcla de colores intensos que llenan el cielo con carácter y orgullo.", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/1UO438r012Y"},
+  {"section": "Tortas", "category": "Forma Mixta", "subcategory": "200 Tiros", "shots": "200", "name": "Colombia Power", "description": "Una torta de alto impacto diseñada para rendir homenaje al espíritu, la fuerza y la alegría del país. Sus disparos construyen una secuencia potente, ordenada y vibrante, con una mezcla de colores intensos que llenan el cielo con carácter y orgullo.", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtu.be/1UO438r012Y"},
   {"section": "Tortas", "category": "Forma Mixta", "subcategory": "200 Tiros", "shots": "200", "name": "Viva Colombia", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo *Video de Referencia", "video": "https://youtu.be/1UO438r012Y"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: Alto y consecutivo", "shots": "1000", "name": "Super Metralleta", "description": "Una Unidad x Mil Tiros", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/1vnk5wwRgpE"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: Alto y consecutivo", "shots": "1000", "name": "Super Metralleta", "description": "Unidad x Mil Tiros", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/1vnk5wwRgpE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros Max", "shots": "19", "name": "Orión", "description": "", "effects": "Perlas de colores (verde, azul, rojo) con Cracker", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/276BrPU88Dk"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros Mini", "shots": "16", "name": "Salsa", "description": "", "effects": "Perlas de colores con Cracker", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/2g5E267Dggk"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros", "shots": "19", "name": "Fénix", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/2lMyViu4QUs"},
@@ -2069,11 +2535,11 @@
   {"section": "Tortas", "category": "Abanico", "subcategory": "25 Tiros", "shots": "25", "name": "Apolo", "description": "", "effects": "Efectos de Kamuro a Puntas Rojas", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/3Cxng9yLrds"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros", "shots": "19", "name": "La Felicidad", "description": "", "effects": "Surtido de perlas de colores con intermitente de colores y potente final de crisantemo Cracker y trueno titanio", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/3WaQlfakZWE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "49 Tiros", "shots": "49", "name": "Bulliciosa", "description": "Silvador", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/3X6VuJsvrFM"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: leve y moderado", "shots": "", "name": "Fosforito (Mini Fo)", "description": "10 unidades por caja / 40 cajas por Display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/4gszbiejSg4"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: leve y moderado", "shots": "", "name": "Fosforito (Mini Fo)", "description": "10 unidades por caja / 40 cajas por Display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Popular", "video": "https://youtu.be/4gszbiejSg4"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "49 Tiros", "shots": "49", "name": "Peonía Blanca Intermitente", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/4IwBnzksBJA"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "160 Tiros", "shots": "160", "name": "Kamuro y Azul", "description": "", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtu.be/54YKATJy07k"},
-  {"section": "Juguetería", "category": "Volcanes", "subcategory": "", "shots": "", "name": "Volcán", "description": "Unidad o 12 unidades", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtu.be/5AaDgHUDPJ8"},
-  {"section": "Juguetería", "category": "Luminosos", "subcategory": "", "shots": "", "name": "Rosa Cracker", "description": "6 unidades / 72 unidades por display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "", "video": "https://youtu.be/5Y-iS0SPfrE"},
+  {"section": "Juguetería", "category": "Volcanes", "subcategory": "", "shots": "", "name": "Volcán", "description": "Unidad o 12 unidades", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "Popular", "video": "https://youtu.be/5AaDgHUDPJ8"},
+  {"section": "Juguetería", "category": "Luminosos", "subcategory": "", "shots": "", "name": "Rosa Cracker", "description": "6 unidades / 72 unidades por display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtu.be/5Y-iS0SPfrE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros Max", "shots": "19", "name": "Marvy", "description": "", "effects": "Kamuro con peonías de color y arrebato de Kamuro con crisantemo", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/6u5sLCOipqA"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "25 Tiros Humo", "shots": "25", "name": "Torta Humo en Abanico", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/7qWwD42Ge_U"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "42 Tiros", "shots": "42", "name": "Ibiza", "description": "", "effects": "Surtidos de peonías e intermitentes de colores con perlas, crisantemo Cracker y Kamuro", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/81YxiSYpbF0"},
@@ -2083,16 +2549,16 @@
   {"section": "Tortas", "category": "Vertical", "subcategory": "36 Tiros", "shots": "36", "name": "Puerto Rico", "description": "", "effects": "Surtido de perlas intermitentes y potente Cracker con troncos de colores", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/92L4m8pXCcc"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "42 Tiros", "shots": "42", "name": "Bali", "description": "", "effects": "Surtido de peonías e intermitentes de colores con perlas, Cracker plateado, crisantemo Cracker, Kamuro y silbato", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/9WwVT28lTik"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "30 Tiros", "shots": "30", "name": "Júpiter", "description": "", "effects": "Peonías de colores con Cracker Time Rain y Kamuro", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/9YAR3hw4bFM"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "", "name": "Barrel Cracker", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/bAkrx7WijrI"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "", "name": "Barrel Cracker", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Popular", "video": "https://youtu.be/bAkrx7WijrI"},
   {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "198", "name": "Candela Batalla de Flores 198 tiros", "description": "198 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/BkOeB-WLUIU"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Silvadores", "shots": "25", "name": "Misil x 25 tiros", "description": "Unidad / 4 unidades por display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtu.be/BsCWkCg2uqE"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Silvadores", "shots": "25", "name": "Misil x 25 tiros", "description": "Unidad / 4 unidades por display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/BsCWkCg2uqE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "25 Tiros", "shots": "25", "name": "Cristo Redentor", "description": "", "effects": "", "duration": "", "noise": "Bajo", "pet": "Sí", "observation": "", "video": "https://youtu.be/c_i_3qXRIdM"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "30 Tiros", "shots": "30", "name": "Lobo", "description": "Silvador", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/CeAC4dMU7Dg"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Fósforo Nacional", "description": "100 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/Dh5XdArYAPM"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Fósforo Nacional", "description": "100 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "Popular", "video": "https://youtu.be/Dh5XdArYAPM"},
   {"section": "Juguetería", "category": "Bengalas y humos", "subcategory": "", "shots": "", "name": "Pote de Humo", "description": "Verde, Amarilla, Rosada, Morada", "effects": "", "duration": "2 Minutos", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtu.be/DnyON1NNSfE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros", "shots": "16", "name": "Loki", "description": "", "effects": "Perlas de color con sauce e intermitentes de color", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/DY4PJabSR2g"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "150 Tiros", "shots": "150", "name": "Forma Extraña de León", "description": "", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/E_jA95YAHgo"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "200", "name": "Metralleta x 200 Tiros", "description": "Unidad / 10 unidades por display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/EFwav5KJFzY"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "200", "name": "Metralleta x 200 Tiros", "description": "Unidad / 10 unidades por display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Popular", "video": "https://youtu.be/EFwav5KJFzY"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros Grande", "shots": "19", "name": "Tulipán", "description": "", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/Enu7Wh9lEL4"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "15 Tiros", "shots": "15", "name": "Británica", "description": "", "effects": "Surtido de perlas con intermitentes y arrebato de crisantemo Cracker dorado", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/F1dhenfjwlo"},
   {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Fuente Maceta", "description": "Unidad", "effects": "", "duration": "60 Segundos", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/FbCouJXWnOQ"},
@@ -2105,12 +2571,12 @@
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros", "shots": "16", "name": "Zeus", "description": "", "effects": "Peonías rojas, verdes y perlas plateadas con tronco plateado", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/hiHP2qBK2kg"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "25 Tiros", "shots": "25", "name": "Zeus Abanico", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/hk0aSJCcLsY"},
   {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: agudo y moderado", "shots": "", "name": "Buscapiés", "description": "20 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/HrrDQDdb5JY"},
-  {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros", "shots": "100", "name": "Tormenta", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/Iav7RzV7rBc"},
+  {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros", "shots": "100", "name": "Tormenta", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/Iav7RzV7rBc"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros Especial", "shots": "19", "name": "Morado de Oro en el Cielo", "description": "", "effects": "Surtidos de peonías con intermitentes de colores y arrebato de Cracker Time Rain con peonía azul", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/IfajAEmPi-I"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros", "shots": "100", "name": "Feliz Año", "description": "", "effects": "Surtido de intermitentes, cocos, peonías y Cracker", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/IQfl96a24I0"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "25 Tiros Humo", "shots": "25", "name": "Tortas de Humo", "description": "", "effects": "Producen columnas de humo denso en diversos tonos, ideales para acompañar efectos visuales sin detonaciones fuertes", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/iUMrphf1DpI"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "16", "name": "Metralleta x 16 Tiros", "description": "Unidad / 40 unidades por display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/ivDCcfWil2o"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Martillo Vaquero", "description": "60 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/JBa9nntl3sY"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: moderado y consecutivo", "shots": "16", "name": "Metralleta x 16 Tiros", "description": "Unidad / 40 unidades por display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Popular", "video": "https://youtu.be/ivDCcfWil2o"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Martillo Vaquero", "description": "60 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "Popular", "video": "https://youtu.be/JBa9nntl3sY"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros", "shots": "16", "name": "Hades", "description": "", "effects": "Peonías rojas con Cracker Time, peonías azules con Cracker y Kamuro con intermitente verde", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/JhsmsDaA2d8"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "25 Tiros", "shots": "25", "name": "Faltan 5 pa' las 12", "description": "", "effects": "Kamuros con intermitentes rojos y blancos y troncos de Kamuro. Arrebato de crisantemo Cracker", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/jLX9SxPem2M"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "30 Tiros", "shots": "30", "name": "Saturno", "description": "", "effects": "Surtido de perlas de colores con Cracker y silbato", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/K02q1yxpAFk"},
@@ -2132,14 +2598,14 @@
   {"section": "Tortas", "category": "Vertical", "subcategory": "30 Tiros", "shots": "30", "name": "Tierra", "description": "", "effects": "Surtidos de peonías e intermitentes de colores con perlas, crisantemo Cracker y Kamuro", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/NOqIo4vrJPc"},
   {"section": "Juguetería", "category": "Aéreos", "subcategory": "Silvadores", "shots": "100", "name": "Misil x 100 tiros", "description": "Unidad", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtu.be/NWyzLhAwJl8"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros Mini", "shots": "16", "name": "Reguetón", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/OneR-dQLvCk"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "3", "name": "Volador 3 Golpes", "description": "12 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "*Video de Referencia", "video": "https://youtu.be/oQB385_Nwvs"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "5", "name": "Volador 5 Golpes", "description": "12 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "*Video de Referencia", "video": "https://youtu.be/oQB385_Nwvs"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "3", "name": "Volador 3 Golpes", "description": "12 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "*Video de Referencia / Popular", "video": "https://youtu.be/oQB385_Nwvs"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "5", "name": "Volador 5 Golpes", "description": "12 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "*Video de Referencia / Popular", "video": "https://youtu.be/oQB385_Nwvs"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "10 Tiros", "shots": "10", "name": "Torta Hilera de Humo 10 tiros", "description": "", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/p2SFna3pypo"},
   {"section": "Tortas", "category": "Forma Mixta", "subcategory": "62 Tiros", "shots": "62", "name": "Popurrí", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/pfckZj8gWqs"},
-  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Super Rayo", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/pJN-xsKO4-I"},
+  {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: muy alto", "shots": "", "name": "Super Rayo", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "Producto Nuevo / Popular", "video": "https://youtu.be/pJN-xsKO4-I"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "18 Tiros", "shots": "18", "name": "Chuchumeca", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/pMXCwTukshg"},
   {"section": "Juguetería", "category": "Luminosos", "subcategory": "", "shots": "", "name": "Camelias", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "Producto Agotado", "video": "https://youtu.be/pZL0lsaVEzY"},
-  {"section": "Juguetería", "category": "Chispitas y bengalas", "subcategory": "", "shots": "", "name": "Chispita", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtu.be/Qaofz65Y4BQ"},
+  {"section": "Juguetería", "category": "Chispitas y bengalas", "subcategory": "", "shots": "", "name": "Chispita", "description": "6 unidades por caja", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "Popular", "video": "https://youtu.be/Qaofz65Y4BQ"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "16 Tiros", "shots": "16", "name": "Petra", "description": "", "effects": "", "duration": "", "noise": "Bajo", "pet": "Sí", "observation": "", "video": "https://youtu.be/QgidTmNRutI"},
   {"section": "Juguetería", "category": "Aéreos", "subcategory": "", "shots": "", "name": "Torta Truenos de Titanio", "description": "6 tiros", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/QlmjrlPUou8"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "100 Tiros", "shots": "100", "name": "Primavera", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/qQhWHl8zeII"},
@@ -2159,7 +2625,7 @@
   {"section": "Tortas", "category": "Vertical", "subcategory": "15 Tiros", "shots": "15", "name": "Argentina", "description": "", "effects": "Crisantemo Cracker con tronco plateado y volcán de Cracker", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Agotado", "video": "https://youtu.be/uBTOnRMoxF0"},
   {"section": "Juguetería", "category": "Chispitas y bengalas", "subcategory": "", "shots": "", "name": "Chorrillo de las Mañanas", "description": "5 unidades por ramillete", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "Producto Agotado", "video": "https://youtu.be/uCAd3PXSDfY"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "50 Tiros", "shots": "50", "name": "Cocodrilo", "description": "Sus trayectorias se extienden como las fauces abiertas de un cocodrilo, lanzando ráfagas de luz en distintas direcciones con gran presencia escénica y un ritmo poderoso y continuo.", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "", "video": "https://youtu.be/Usg7KA25SKc"},
-  {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "888", "name": "Candela Batalla de Flores 888 Tiros", "description": "", "effects": "Silvador", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/utRIOjM0qwE"},
+  {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "888", "name": "Candela Batalla de Flores 888 Tiros", "description": "", "effects": "Silvador", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Nuevo / Popular", "video": "https://youtu.be/utRIOjM0qwE"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "104 Tiros", "shots": "104", "name": "África", "description": "", "effects": "Peonías de colores con Cracker Time Rain y crisantemo Cracker", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/UVclJVS_PJo"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "49 Tiros Grande", "shots": "49", "name": "Salvaje", "description": "", "effects": "", "duration": "", "noise": "Muy Alto", "pet": "No", "observation": "", "video": "https://youtu.be/uvKqPj3O0_c"},
   {"section": "Tortas", "category": "Forma Mixta", "subcategory": "100 Tiros", "shots": "100", "name": "Macarena", "description": "Rítmica, alegre y dinámica, esta torta está pensada para acompañar momentos de fiesta y euforia total. Sus disparos siguen una secuencia animada que transforma el cielo en una pista de baile iluminada, transmitiendo movimiento y celebración.", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/VZ5b11PVzj4"},
@@ -2189,16 +2655,16 @@
   {"section": "Tortas", "category": "Forma Mixta", "subcategory": "100 Tiros", "shots": "100", "name": "El Ocasio", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtu.be/zJWSXwpAK14"},
   {"section": "Tortas", "category": "Abanico", "subcategory": "25 Tiros", "shots": "25", "name": "Venus", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtu.be/ZN5POCHUTqw"},
   {"section": "Juguetería", "category": "Volcanes", "subcategory": "", "shots": "", "name": "Pote Luminoso", "description": "Unidad o 12 unidades", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Nueva presentación", "video": "https://youtube.com/shorts/-lFoehI0efU"},
-  {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "300", "name": "Candela Batalla de Flores 300 tiros", "description": "300 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "", "video": "https://youtube.com/shorts/0-e4E5nrQWM?feature=share"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "", "name": "Volador Importado Luces", "description": "12 Unidades / 3 Diferentes Tamaños", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtube.com/shorts/8t6K3Yvr4Ew?feature=share"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "", "shots": "", "name": "Cirko Blitz", "description": "10 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtube.com/shorts/aMA8pVXQNCU?feature=share"},
-  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Silvadores", "shots": "", "name": "Cohete Lunar", "description": "Docena / 12 Docenas por Display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtube.com/shorts/c-8afbXze9M?feature=share"},
+  {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "300", "name": "Candela Batalla de Flores 300 tiros", "description": "300 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Popular", "video": "https://youtube.com/shorts/0-e4E5nrQWM?feature=share"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "", "name": "Volador Importado Luces", "description": "12 Unidades / 3 Diferentes Tamaños", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo / Popular", "video": "https://youtube.com/shorts/8t6K3Yvr4Ew?feature=share"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "", "shots": "", "name": "Cirko Blitz", "description": "10 unidades por caja", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Pocas Unidades", "video": "https://youtube.com/shorts/aMA8pVXQNCU?feature=share"},
+  {"section": "Juguetería", "category": "Aéreos", "subcategory": "Silvadores", "shots": "", "name": "Cohete Lunar", "description": "Docena / 12 Docenas por Display", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Agotado", "video": "https://youtube.com/shorts/c-8afbXze9M?feature=share"},
   {"section": "Juguetería", "category": "Candela Batalla de Flores", "subcategory": "Bazucas", "shots": "162", "name": "Candela Batalla de Flores 162 tiros", "description": "162 tiros", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtube.com/shorts/deNy0Y9RGOQ?feature=share"},
-  {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Fuente Mini Cucú", "description": "Unidad o 12 unidades", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Nueva presentación", "video": "https://youtube.com/shorts/jqbjDB9Zlhs?feature=share"},
+  {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Fuente Mini Cucú", "description": "Unidad o 12 unidades", "effects": "", "duration": "", "noise": "Bajo", "pet": "No", "observation": "Nueva presentación / Popular", "video": "https://youtube.com/shorts/jqbjDB9Zlhs?feature=share"},
   {"section": "Juguetería", "category": "Aéreos", "subcategory": "Voladores", "shots": "", "name": "Volador Importado Un Golpe", "description": "12 Unidades", "effects": "", "duration": "", "noise": "Alto", "pet": "No", "observation": "Producto Nuevo", "video": "https://youtube.com/shorts/NnEfEAmC0Bw?feature=share"},
-  {"section": "Juguetería", "category": "Volcanes", "subcategory": "", "shots": "", "name": "Volcancito", "description": "10 unidades por bolsa", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "", "video": "https://youtube.com/shorts/nTE7d0faOjw?feature=share"},
+  {"section": "Juguetería", "category": "Volcanes", "subcategory": "", "shots": "", "name": "Volcancito", "description": "10 unidades por bolsa", "effects": "", "duration": "", "noise": "Sin Ruido", "pet": "Sí", "observation": "Popular", "video": "https://youtube.com/shorts/nTE7d0faOjw?feature=share"},
   {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Triangular Orión", "description": "Unidad", "effects": "", "duration": "90 Segundos", "noise": "Moderado", "pet": "No", "observation": "Producto Agotado", "video": "https://youtube.com/shorts/PA9ED7KvAHA"},
-  {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Fuente Cucú", "description": "Unidad o 6 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Nueva presentación", "video": "https://youtube.com/shorts/TKIrmpz1j0M?feature=share"},
+  {"section": "Juguetería", "category": "Fuentes", "subcategory": "", "shots": "", "name": "Fuente Cucú", "description": "Unidad o 6 unidades", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Nueva presentación / Popular", "video": "https://youtube.com/shorts/TKIrmpz1j0M?feature=share"},
   {"section": "Juguetería", "category": "Sonoros", "subcategory": "Nivel de ruido: leve y moderado", "shots": "", "name": "Mini Trueno", "description": "100 unidades por caja / 50 cajas por Display", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "https://youtube.com/shorts/znD45uSuo4M"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros", "shots": "19", "name": "Cocora", "description": "", "effects": "", "duration": "", "noise": "Moderado", "pet": "No", "observation": "", "video": "images_cocora.jpg"},
   {"section": "Tortas", "category": "Vertical", "subcategory": "19 Tiros", "shots": "19", "name": "Rey Escorpion", "description": "", "effects": "Perlas de color y trueno", "duration": "", "noise": "Moderado", "pet": "No", "observation": "Producto Nuevo", "video": "images_escorpion.jpg"},
@@ -2250,16 +2716,80 @@
       return src;
     }
 
-    /* ESTADO DE OBSERVACIÓN / DISPONIBILIDAD */
+    /* ESTADO DE OBSERVACIÓN / DISPONIBILIDAD (SOPORTA ESTADOS COMPUESTOS: POPULAR, PARCIAL, ETC.) */
     function getStatusInfo(obs) {
-      const s = String(obs || '').toLowerCase();
-      if (!s) return { key: 'normal', label: '', ribbonClass: '', badgeClass: '' };
-      if (s.includes('agotado')) return { key: 'agotado', label: 'Agotado', ribbonClass: 'sold-out', badgeClass: 'red' };
-      if (s.includes('nueva presentaci')) return { key: 'presentacion', label: 'Nueva presentación', ribbonClass: 'pres', badgeClass: 'purple' };
-      if (s.includes('pocas unidades')) return { key: 'pocas', label: 'Pocas unidades', ribbonClass: 'low', badgeClass: 'gold' };
-      if (s.includes('nuevo')) return { key: 'nuevo', label: 'Nuevo', ribbonClass: 'new', badgeClass: 'blue' };
-      if (s.includes('referencia')) return { key: 'referencia', label: '', ribbonClass: '', badgeClass: 'orange' };
-      return { key: 'otro', label: '', ribbonClass: '', badgeClass: 'orange' };
+      const raw = String(obs || '').trim();
+      const s = raw.toLowerCase();
+      const hasAgotado = s.includes('agotado');
+      const isNew = s.includes('nuevo');
+      const isPopular = s.includes('popular');
+      const isPresentation = s.includes('nueva presentaci');
+      const isLow = s.includes('pocas unidades');
+      const isRef = s.includes('referencia');
+
+      // Agotado parcial (ej: "Agotado: 25 tiros Nuevo: 30 Tiros") no se marca como totalmente agotado
+      const isPartial = hasAgotado && (isNew || s.includes(':'));
+      const isSoldOut = hasAgotado && !isPartial;
+
+      let ribbonLabel = '';
+      let ribbonClass = '';
+      if (isSoldOut) {
+        ribbonLabel = 'Agotado';
+        ribbonClass = 'sold-out';
+      } else if (isPartial) {
+        const nm = raw.match(/nuevo\s*:\s*(\d+)/i);
+        const am = raw.match(/agotado\s*:\s*(\d+)/i);
+        ribbonLabel = (nm && am) ? `Nuevo ${nm[1]}T · ${am[1]}T agot.` : 'Nuevo / Agot. parcial';
+        ribbonClass = 'partial';
+      } else if (isNew) {
+        ribbonLabel = 'Nuevo';
+        ribbonClass = 'new';
+      } else if (isPresentation) {
+        ribbonLabel = 'Nueva presentación';
+        ribbonClass = 'pres';
+      } else if (isLow) {
+        ribbonLabel = 'Pocas unidades';
+        ribbonClass = 'low';
+      } else if (isPopular) {
+        ribbonLabel = '★ Popular';
+        ribbonClass = 'popular';
+      }
+
+      const showRightPopular = isPopular && ribbonClass !== 'popular' && !isSoldOut;
+
+      // Badges estructurados por cada etiqueta presente
+      const badges = [];
+      if (isPartial) {
+        const agotMatch = raw.match(/agotado\s*:\s*[^\n/]+?(?=\s+nuevo\s*:|$)/i);
+        const nuevoMatch = raw.match(/nuevo\s*:\s*[^\n/]+$/i);
+        if (agotMatch) badges.push({ text: agotMatch[0].trim(), cls: 'red' });
+        if (nuevoMatch) badges.push({ text: nuevoMatch[0].trim(), cls: 'blue' });
+        if (!agotMatch && !nuevoMatch) badges.push({ text: raw, cls: 'orange' });
+      } else {
+        if (isPopular) badges.push({ text: '★ Popular', cls: 'popular' });
+        if (isSoldOut) badges.push({ text: 'Producto Agotado', cls: 'red' });
+        if (isNew) badges.push({ text: 'Producto Nuevo', cls: 'blue' });
+        if (isPresentation) badges.push({ text: 'Nueva presentación', cls: 'purple' });
+        if (isLow) badges.push({ text: 'Pocas Unidades', cls: 'gold' });
+        if (isRef) badges.push({ text: '*Video de Referencia', cls: 'orange' });
+        if (raw && badges.length === 0) badges.push({ text: raw, cls: 'orange' });
+      }
+
+      return {
+        raw,
+        hasAgotado,
+        isSoldOut,
+        isPartial,
+        isNew,
+        isPopular,
+        isPresentation,
+        isLow,
+        isRef,
+        ribbonLabel,
+        ribbonClass,
+        showRightPopular,
+        badges
+      };
     }
 
     /* RENDERIZADO DE UNA TARJETA DE PRODUCTO */
@@ -2268,12 +2798,13 @@
       const isYt = !!ytId;
       const imgSrc = isYt ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : normalizeImageSrc(p.video);
       const status = getStatusInfo(p.observation);
-      const isSoldOut = status.key === 'agotado';
-      const isNew = status.key === 'nuevo';
+      const isSoldOut = status.isSoldOut;
+      const isNew = status.isNew;
       const isPet = p.pet === 'Sí';
 
       const cardClasses = ['product-card'];
       if (isSoldOut) cardClasses.push('is-sold-out');
+      else if (status.isPopular) cardClasses.push('is-popular');
       else if (isNew) cardClasses.push('is-new');
       else if (isPet) cardClasses.push('is-pet');
 
@@ -2285,7 +2816,8 @@
       const mediaHtml = p.video ? `
         <div class="product-media" data-open-media="${escapeHtml(p.video)}" data-media-title="${escapeHtml(p.name)}" data-media-section="${escapeHtml(p.section)}" role="button" tabindex="0" aria-label="${isYt ? 'Ver video' : 'Ver imagen'} de ${escapeHtml(p.name)}">
           <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" loading="lazy" data-yt-id="${escapeHtml(ytId || '')}" onerror="handleThumbError(this)">
-          ${status.ribbonClass ? `<span class="media-ribbon ${status.ribbonClass}">${escapeHtml(status.label)}</span>` : ''}
+          ${status.ribbonClass ? `<span class="media-ribbon ${status.ribbonClass}">${escapeHtml(status.ribbonLabel)}</span>` : ''}
+          ${status.showRightPopular ? `<span class="media-ribbon-right">★ Popular</span>` : ''}
           ${p.shots ? `<span class="media-shots-pill">${escapeHtml(p.shots)} tiros</span>` : ''}
           <span class="product-media-play ${isYt ? '' : 'is-photo'}"><i data-lucide="${isYt ? 'play' : 'maximize-2'}"></i></span>
         </div>
@@ -2310,7 +2842,7 @@
             <div class="product-tags">
               ${p.noise ? `<span class="badge ${noiseBadgeClass}">${escapeHtml(p.noise)}</span>` : ''}
               ${isPet ? '<span class="badge green">Pet friendly</span>' : ''}
-              ${p.observation ? `<span class="badge ${status.badgeClass}">${escapeHtml(p.observation)}</span>` : ''}
+              ${status.badges.map(b => `<span class="badge ${b.cls}">${escapeHtml(b.text)}</span>`).join('')}
             </div>
             <div class="product-actions ${p.video ? '' : 'single'}">
               ${p.video ? `<button type="button" class="${isYt ? 'btn-primary' : 'btn-secondary'} btn-sm" data-open-media="${escapeHtml(p.video)}" data-media-title="${escapeHtml(p.name)}" data-media-section="${escapeHtml(p.section)}"><i data-lucide="${isYt ? 'play' : 'image'}"></i> ${isYt ? 'Ver Video' : 'Ver Imagen'}</button>` : ''}
@@ -2373,9 +2905,14 @@
 
       containerEl.innerHTML = sortedEntries.map(([groupName, data]) => {
         const orderedItems = [...data.items].sort((a, b) => {
-          const aOut = getStatusInfo(a.observation).key === 'agotado' ? 1 : 0;
-          const bOut = getStatusInfo(b.observation).key === 'agotado' ? 1 : 0;
+          const sa = getStatusInfo(a.observation);
+          const sb = getStatusInfo(b.observation);
+          const aOut = sa.isSoldOut ? 1 : 0;
+          const bOut = sb.isSoldOut ? 1 : 0;
           if (aOut !== bOut) return aOut - bOut;
+          const aPop = sa.isPopular ? 0 : 1;
+          const bPop = sb.isPopular ? 0 : 1;
+          if (aPop !== bPop) return aPop - bPop;
           return a.name.localeCompare(b.name, 'es');
         });
         return `
@@ -2416,6 +2953,8 @@
       document.getElementById('sec-eventos').hidden = navName !== 'Eventos';
       document.getElementById('sec-contactos').hidden = navName !== 'Contactos';
       document.getElementById('sec-catalogo').hidden = (navName !== 'Tortas' && navName !== 'Juguetería');
+      const miniBar = document.getElementById('cd-mini-bar');
+      if (miniBar) miniBar.hidden = (navName === 'Inicio');
 
       if (navName === 'Tortas' || navName === 'Juguetería') {
         renderCatalogPage(navName);
@@ -2471,6 +3010,11 @@
       document.getElementById('filter-shots-box').style.display = sectionName === 'Tortas' ? 'block' : 'none';
 
       const sectionItems = rawProducts.filter(p => p.section === sectionName);
+      const hasPopularInSection = sectionItems.some(p => getStatusInfo(p.observation).isPopular);
+      const popChip = document.getElementById('chip-popular');
+      if (popChip) popChip.hidden = !hasPopularInSection;
+      const popOpt = document.querySelector('#filter-status option[value="popular"]');
+      if (popOpt) popOpt.hidden = !hasPopularInSection;
 
       const categories = [...new Set(sectionItems.map(p => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
       const catSelect = document.getElementById('filter-category');
@@ -2537,12 +3081,13 @@
         if (pet && p.pet !== pet) return false;
 
         if (statusFilter) {
-          const sKey = getStatusInfo(p.observation).key;
-          if (statusFilter === 'disponible' && sKey === 'agotado') return false;
-          if (statusFilter === 'nuevo' && sKey !== 'nuevo') return false;
-          if (statusFilter === 'presentacion' && sKey !== 'presentacion') return false;
-          if (statusFilter === 'pocas' && sKey !== 'pocas') return false;
-          if (statusFilter === 'agotado' && sKey !== 'agotado') return false;
+          const st = getStatusInfo(p.observation);
+          if (statusFilter === 'disponible' && st.isSoldOut) return false;
+          if (statusFilter === 'popular' && !st.isPopular) return false;
+          if (statusFilter === 'nuevo' && !st.isNew) return false;
+          if (statusFilter === 'presentacion' && !st.isPresentation) return false;
+          if (statusFilter === 'pocas' && !st.isLow) return false;
+          if (statusFilter === 'agotado' && !st.hasAgotado) return false;
         }
         return true;
       });
@@ -2580,6 +3125,8 @@
 
         if (chip === 'disponible') {
           document.getElementById('filter-status').value = 'disponible';
+        } else if (chip === 'popular') {
+          document.getElementById('filter-status').value = 'popular';
         } else if (chip === 'nuevo') {
           document.getElementById('filter-status').value = 'nuevo';
         } else if (chip === 'pet') {
@@ -2617,6 +3164,7 @@
       if (noiseVal === '__suave__' && !petVal && !statusVal) setActiveChip('suave');
       else if (petVal === 'Sí' && !noiseVal && !statusVal) setActiveChip('pet');
       else if (statusVal === 'disponible' && !noiseVal && !petVal) setActiveChip('disponible');
+      else if (statusVal === 'popular' && !noiseVal && !petVal) setActiveChip('popular');
       else if (statusVal === 'nuevo' && !noiseVal && !petVal) setActiveChip('nuevo');
       else if (!noiseVal && !petVal && !statusVal) setActiveChip('all');
       else setActiveChip('');
@@ -2765,6 +3313,96 @@
       btnTop.hidden = window.scrollY < 420;
     }, { passive: true });
     btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ACCESO DIRECTO A SECCIÓN CON CHIP ACTIVO */
+    function openSectionWithChip(sectionName, chipName, sourceLabel) {
+      setNav(sectionName);
+      const targetChip = document.querySelector(`.chip-btn[data-chip="${chipName}"]`);
+      if (targetChip && !targetChip.hidden) {
+        targetChip.click();
+      }
+      if (sourceLabel) {
+        trackEvent('countdown_cta', { target: `${sectionName}:${chipName}`, source: sourceLabel });
+      }
+    }
+
+    /* CUENTA REGRESIVA DE FIN DE AÑO (HORA COLOMBIA UTC-5) */
+    let lastCountdownSecond = null;
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateNewYearCountdown() {
+      const nowMs = Date.now();
+      const coMs = nowMs - 5 * 3600 * 1000;
+      const coDate = new Date(coMs);
+      const coYear = coDate.getUTCFullYear();
+      const coMonth = coDate.getUTCMonth(); // 0 = enero
+      const coDay = coDate.getUTCDate();
+
+      const boxesEl = document.getElementById('cd-boxes');
+      const celEl = document.getElementById('cd-celebrate');
+      const celTitle = document.getElementById('cd-cel-title');
+      const yearEl = document.getElementById('cd-year');
+      const metaEl = document.getElementById('cd-meta');
+      const miniLabelEl = document.getElementById('cd-mini-label');
+      const miniTimeEl = document.getElementById('cd-mini-time');
+
+      const isCelebration = (coMonth === 0 && coDay <= 2);
+
+      if (isCelebration) {
+        if (boxesEl) boxesEl.hidden = true;
+        if (celEl) celEl.hidden = false;
+        if (celTitle) celTitle.textContent = `¡Feliz Año Nuevo ${coYear}!`;
+        if (yearEl) yearEl.textContent = String(coYear);
+        if (metaEl && metaEl.dataset.year !== `cel-${coYear}`) { metaEl.dataset.year = `cel-${coYear}`; metaEl.innerHTML = `Celebrando el inicio del <strong>${coYear}</strong> desde Neiva, Huila`; }
+        if (miniLabelEl && miniLabelEl.dataset.year !== `cel-${coYear}`) { miniLabelEl.dataset.year = `cel-${coYear}`; miniLabelEl.innerHTML = `<strong style="color:var(--text-gold);">¡Feliz Año Nuevo ${coYear}!</strong>`; }
+        if (miniTimeEl) miniTimeEl.textContent = 'Juegos Pirotécnicos La Unión';
+        return;
+      }
+
+      const targetYear = coYear + 1;
+      const targetUtcMs = Date.UTC(targetYear, 0, 1, 5, 0, 0); // 00:00:00 UTC-5
+      const diffMs = Math.max(0, targetUtcMs - nowMs);
+
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+
+      if (boxesEl) boxesEl.hidden = false;
+      if (celEl) celEl.hidden = true;
+      if (yearEl) yearEl.textContent = String(targetYear);
+      if (metaEl && metaEl.dataset.year !== String(targetYear)) { metaEl.dataset.year = String(targetYear); metaEl.innerHTML = `1 de enero de <strong>${targetYear}</strong> · 00:00 (Neiva, Huila · UTC-5)`; }
+      if (miniLabelEl && miniLabelEl.dataset.year !== String(targetYear)) { miniLabelEl.dataset.year = String(targetYear); miniLabelEl.innerHTML = `Cuenta regresiva para el <strong style="color:var(--brand-white);">${targetYear}</strong>:`; }
+
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-minutes');
+      const sEl = document.getElementById('cd-seconds');
+
+      if (dEl) dEl.textContent = pad2(days);
+      if (hEl) hEl.textContent = pad2(hours);
+      if (mEl) mEl.textContent = pad2(minutes);
+      if (sEl) {
+        sEl.textContent = pad2(seconds);
+        if (lastCountdownSecond !== seconds) {
+          sEl.classList.remove('tick');
+          void sEl.offsetWidth;
+          sEl.classList.add('tick');
+          lastCountdownSecond = seconds;
+        }
+      }
+
+      if (miniTimeEl) {
+        miniTimeEl.textContent = `${pad2(days)}d : ${pad2(hours)}h : ${pad2(minutes)}m : ${pad2(seconds)}s`;
+      }
+    }
+
+    updateNewYearCountdown();
+    setInterval(updateNewYearCountdown, 1000);
 
     /* INICIALIZACIÓN */
     renderEvents();
